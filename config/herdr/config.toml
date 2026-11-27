@@ -1,0 +1,22 @@
+onboarding = false
+
+[theme]
+name = "catppuccin"
+auto_switch = false
+
+[keys]
+prefix = "ctrl+a"
+focus_pane_up    = [ "prefix+k", "prefix+ctrl+k" ]
+focus_pane_down  = [ "prefix+j", "prefix+ctrl+j" ]
+focus_pane_left  = [ "prefix+h", "prefix+ctrl+h" ]
+focus_pane_right = [ "prefix+l", "prefix+ctrl+l" ]
+next_tab         = [ "prefix+n", "prefix+ctrl+n" ]
+previous_tab     = [ "prefix+p", "prefix+ctrl+p" ]
+new_tab          = [ "prefix+c", "prefix+ctrl+c" ]
+toggle_sidebar   = [ "prefix+b", "prefix+ctrl+b" ]
+split_vertical   = [ "prefix+v", "prefix+ctrl+v" ]
+navigate_workspace_up   = [ "up",   "k" ]
+navigate_workspace_down = [ "down", "j" ]
+
+[ui]
+status_indicators = "symbols"
