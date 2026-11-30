@@ -1,0 +1,6 @@
+.git
+result
+result-*
+.direnv
+Dockerfile
+.dockerignore

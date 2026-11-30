@@ -38,6 +38,28 @@ if ! nix config show experimental-features 2>/dev/null | grep -q flakes \
 fi
 NIX=nix
 
+# Prebuilt helix binaries. A multi-user Nix daemon only trusts substituters
+# from /etc/nix/nix.conf; single-user installs read the user config.
+if [ -S /nix/var/nix/daemon-socket/socket ]; then
+  CACHE_CONF=/etc/nix/nix.conf
+  append() { echo "$1" | sudo tee -a "$CACHE_CONF" >/dev/null; }
+else
+  CACHE_CONF=$NIX_CONF
+  append() { echo "$1" >>"$CACHE_CONF"; }
+fi
+if ! grep -qs 'helix.cachix.org' "$CACHE_CONF"; then
+  log "Adding helix.cachix.org to $CACHE_CONF"
+  append "extra-substituters = https://helix.cachix.org"
+  append "extra-trusted-public-keys = helix.cachix.org-1:ejp9KQpR1FBI2onstMQ34yogDm4OgU2ru6lIwPvuCVs="
+  if [ "$CACHE_CONF" = /etc/nix/nix.conf ]; then
+    if [ "$(uname)" = Darwin ]; then
+      sudo launchctl kickstart -k system/org.nixos.nix-daemon
+    else
+      sudo systemctl restart nix-daemon
+    fi
+  fi
+fi
+
 # 2. Repo.
 if [ ! -d "$DOTFILES_DIR" ]; then
   log "Cloning $DOTFILES_REPO to $DOTFILES_DIR"

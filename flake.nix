@@ -10,10 +10,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    helix-flake = {
-      url = "github:helix-editor/helix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # No nixpkgs follows: helix's own pin matches the prebuilt binaries on
+    # helix.cachix.org (added by bootstrap.sh), so it isn't compiled locally.
+    helix-flake.url = "github:helix-editor/helix";
 
     herdr = {
       url = "github:herdrdev/herdr-nix";
